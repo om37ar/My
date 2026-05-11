@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>قلوب الحب</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Tahoma,sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd1dc,#ff9eb5);
+    position:relative;
+}
+
+/* الحاوية */
+.container{
+    text-align:center;
+    position:relative;
+    z-index:10;
+}
+
+/* القلب الكبير */
+.big-heart{
+    position:relative;
+    width:140px;
+    height:140px;
+    background:#e60026;
+    transform:rotate(-45deg);
+    margin:auto;
+    animation:pulse 2s infinite;
+    box-shadow:0 0 25px rgba(255,0,70,0.5);
+}
+
+.big-heart::before,
+.big-heart::after{
+    content:"";
+    position:absolute;
+    width:140px;
+    height:140px;
+    background:#e60026;
+    border-radius:50%;
+}
+
+.big-heart::before{
+    top:-70px;
+    left:0;
+}
+
+.big-heart::after{
+    left:70px;
+    top:0;
+}
+
+/* النص داخل القلب */
+.heart-text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) rotate(45deg);
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+    text-align:center;
+    width:100%;
+    line-height:1.7;
+    z-index:5;
+    text-shadow:0 0 8px white;
+}
+
+/* الزر */
+button{
+    margin-top:45px;
+    padding:12px 28px;
+    border:none;
+    border-radius:40px;
+    background:#ff0055;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 15px rgba(255,0,90,0.5);
+}
+
+button:hover{
+    transform:scale(1.07);
+}
+
+/* القلوب الصغيرة */
+.small-heart{
+    position:absolute;
+    width:55px;
+    height:55px;
+    background:#ff3366;
+    transform:rotate(-45deg);
+    z-index:1;
+}
+
+.small-heart::before,
+.small-heart::after{
+    content:"";
+    position:absolute;
+    width:55px;
+    height:55px;
+    background:#ff3366;
+    border-radius:50%;
+}
+
+.small-heart::before{
+    top:-27px;
+    left:0;
+}
+
+.small-heart::after{
+    left:27px;
+    top:0;
+}
+
+/* النص داخل القلوب الصغيرة */
+.small-heart span{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) rotate(45deg);
+    color:white;
+    font-size:11px;
+    font-weight:bold;
+    width:100%;
+    text-align:center;
+    z-index:5;
+    text-shadow:0 0 5px black;
+}
+
+/* نبض القلب */
+@keyframes pulse{
+
+    0%{
+        transform:rotate(-45deg) scale(1);
+    }
+
+    50%{
+        transform:rotate(-45deg) scale(1.05);
+    }
+
+    100%{
+        transform:rotate(-45deg) scale(1);
+    }
+}
+
+/* الهاتف */
+@media(max-width:600px){
+
+    .big-heart{
+        width:120px;
+        height:120px;
+    }
+
+    .big-heart::before,
+    .big-heart::after{
+        width:120px;
+        height:120px;
+    }
+
+    .big-heart::before{
+        top:-60px;
+    }
+
+    .big-heart::after{
+        left:60px;
+    }
+
+    .heart-text{
+        font-size:17px;
+    }
+
+    .small-heart{
+        width:48px;
+        height:48px;
+    }
+
+    .small-heart::before,
+    .small-heart::after{
+        width:48px;
+        height:48px;
+    }
+
+    .small-heart::before{
+        top:-24px;
+    }
+
+    .small-heart::after{
+        left:24px;
+    }
+
+    .small-heart span{
+        font-size:10px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="big-heart">
+        <div class="heart-text">
+            علي ❤️ سعدية
+        </div>
+    </div>
+
+    <button onclick="showHearts()">
+        اضغط هنا ❤️
+    </button>
+
+</div>
+
+<script>
+
+const names = [
+    "عمر",
+    "محمد",
+    "عيسى",
+    "فاطمة",
+    "حليمة"
+];
+
+let created = false;
+
+function showHearts(){
+
+    if(created) return;
+
+    created = true;
+
+    /* أماكن القلوب الصغيرة */
+    const positions = [
+
+        {x:-120,y:-170},
+        {x:-60,y:-230},
+        {x:0,y:-270},
+        {x:60,y:-230},
+        {x:120,y:-170}
+
+    ];
+
+    names.forEach((name,index)=>{
+
+        const heart = document.createElement("div");
+
+        heart.className = "small-heart";
+
+        const text = document.createElement("span");
+
+        text.innerText = name;
+
+        heart.appendChild(text);
+
+        document.body.appendChild(heart);
+
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+
+        heart.style.left = (centerX - 25) + "px";
+        heart.style.top = (centerY - 10) + "px";
+
+        /* حركة القلوب */
+        heart.animate([
+
+            {
+                transform:'translate(0,0) rotate(-45deg) scale(0.3)',
+                opacity:0
+            },
+
+            {
+                transform:
+                `translate(${positions[index].x}px,
+                ${positions[index].y}px)
+                rotate(-45deg) scale(1)`,
+
+                opacity:1
+            }
+
+        ],{
+
+            duration:1800,
+            fill:'forwards'
+
+        });
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
